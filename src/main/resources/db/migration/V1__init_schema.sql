@@ -47,14 +47,8 @@ CREATE TABLE warehouses (
                             warehouse_number           INTEGER     NOT NULL UNIQUE,
                             code                       VARCHAR(10) NOT NULL UNIQUE,
                             name                       VARCHAR(40) NOT NULL,
-                            is_external                BOOLEAN     NOT NULL DEFAULT FALSE,
-                            contractor_id              BIGINT,
-                            deliveries_blocked         BOOLEAN     NOT NULL DEFAULT FALSE,
-                            update_last_purchase_price BOOLEAN     NOT NULL DEFAULT TRUE,
                             notes                      TEXT,
-                            is_active                  BOOLEAN     NOT NULL DEFAULT TRUE,
-                            opened_at                  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-                            closed_at                  TIMESTAMPTZ
+                            is_active                  BOOLEAN     NOT NULL DEFAULT TRUE
 );
 
 CREATE TABLE price_definitions (
@@ -112,9 +106,7 @@ CREATE TABLE contractors (
                              CONSTRAINT chk_contractor_role CHECK (is_customer OR is_supplier)
 );
 
-ALTER TABLE warehouses
-    ADD CONSTRAINT fk_warehouses_contractor
-        FOREIGN KEY (contractor_id) REFERENCES contractors(id);
+
 
 CREATE TABLE contractor_addresses (
                                       id               BIGSERIAL PRIMARY KEY,
